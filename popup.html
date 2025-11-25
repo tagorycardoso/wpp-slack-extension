@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 320px; padding: 15px; font-family: sans-serif; }
+    input { width: 100%; margin-bottom: 10px; padding: 8px; box-sizing: border-box; }
+    button { width: 100%; padding: 10px; background: #008069; color: white; border: none; cursor: pointer; }
+    button:hover { background: #006c59; }
+    label { font-size: 12px; font-weight: bold; display: block; margin-bottom: 5px; }
+    .status { margin-top: 10px; font-size: 12px; color: green; display: none; }
+    .note { font-size: 10px; color: #666; margin-bottom: 10px; display: block; }
+    hr { border: 0; border-top: 1px solid #eee; margin: 15px 0; }
+  </style>
+</head>
+<body>
+  <h3>Configurações Tagory</h3>
+  
+  <label>Google Gemini API Key:</label>
+  <input type="password" id="geminiKey" placeholder="AIzaSy...">
+  <span class="note">Necessário ativar Cloud Speech API também.</span>
+
+  <hr>
+
+  <label>Slack Bot User OAuth Token:</label>
+  <input type="password" id="slackToken" placeholder="xoxb-...">
+  <span class="note">Token do bot com permissão 'chat:write'.</span>
+
+  <label>Nome do Canal:</label>
+  <input type="text" id="slackChannel" placeholder="#ligaram-para-tagory" value="#ligaram-para-tagory">
+
+  <button id="saveBtn">Salvar Configurações</button>
+  <div id="status" class="status">Salvo com sucesso!</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

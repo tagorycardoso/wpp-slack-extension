@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Tagory Support Helper (Gemini + STT)",
+  "version": "1.3",
+  "description": "Captura chat, transcreve áudios com Google STT, resume via Gemini e envia Slack (Bot).",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://speech.googleapis.com/*",
+    "https://slack.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Configurações do Helper"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
